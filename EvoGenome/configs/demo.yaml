@@ -1,0 +1,9 @@
+base: evogenome.yaml
+planning:
+  horizon: 2
+  width: 8
+  operation_limit: 2
+  planning_seconds: null
+initial_population: 1
+environment: ../examples/environment.yaml
+replay: ../examples/replay.json

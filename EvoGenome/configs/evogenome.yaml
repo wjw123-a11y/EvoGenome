@@ -1,0 +1,40 @@
+planning:
+  horizon: 3
+  width: 8
+  operation_limit: 32
+  capacity: 64
+  gamma: 1.0
+  task_weight: 0.03
+  evolution_weight: 0.03
+  delta: 0.10
+  validity_tolerance: 1.0e-12
+  planning_seconds: 1.0
+  cache_entries: 20000
+  planner_memory_mb: 8192
+resources:
+  lifetime_budget_per_query: 1.2
+  diagnostic_budget_per_query: null
+  planner_cost_per_second: 0.0
+initial_population: 17
+environment: ../data/environment.yaml
+replay: ../data/replay.json
+retrieval:
+  bm25_k1: 0.9
+  bm25_b: 0.4
+  rm3_documents: 10
+  rm3_terms: 10
+  rm3_original_query_weight: 0.5
+  rrf_constant: 60
+  candidate_depth: 100
+  reranking_depth: 100
+  dense_model: intfloat/multilingual-e5-base
+  cross_encoder: BAAI/bge-reranker-v2-m3
+  embedding_dimension: 768
+  max_tokens: 512
+  batch_size: 32
+  dense_revision: null
+  cross_encoder_revision: null
+  device: cuda
+  ndcg_cutoff:
+    longeval_web: 10
+    trec_covid: 20
